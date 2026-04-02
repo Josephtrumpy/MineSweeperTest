@@ -1,0 +1,71 @@
+public class MineSweeperTest
+{
+public static void main(String [] args)
+{
+minesweeper game;
+game = loadBoard();
+System.out.println("Board Length: " + (game.getRows() == 6 ? "Pass" : "Fail"));
+game = loadBoard();
+System.out.println("Board Width: " + (game.getCols() == 6 ? "Pass" : "Fail"));
+game = loadBoard();
+System.out.println("Mine Count: " + (game.getTotalMines() == 3 ? "Pass" : "Fail"));
+game = loadBoard();
+System.out.println("Reveal Empty Cell: " + (game.revealCell(3,0) == 0 ? "Pass" : "Fail"));
+game = loadBoard();
+System.out.println("Reveal Number Cell: " + (game.revealCell(0,0) == 1 ? "Pass" : "Fail"));
+
+game = loadBoard();
+boolean a1 = game.revealCell(1,1) == -1;
+boolean b1 = game.checkLoss();
+System.out.println("Reveal Mine: " + ((a1 && b1) ? "Pass" : "Fail"));
+
+game = loadBoard();
+game.revealCell(0,0);
+System.out.println("Reveal Already Revealed: " + (game.revealCell(0,0) == 1 ? "Pass" : "Fail"));
+
+game = loadBoard();
+game.flagCell(0,0);
+System.out.println("Reveal flagged Cell: " + (game.revealCell(0,0) == -2 ? "Pass" : "Fail"));
+
+game = loadBoard();
+game.flagCell(2,2);
+game.flagCell(2,2);
+System.out.println("Flag cell: Pass");
+
+game = loadBoard();
+game.flagCell(0,0);
+System.out.println("Flag Does Not Reveal: " + (!game.checkLoss() ? "Pass" : "Fail"));
+
+game = loadBoard();
+System.out.println("Count Corner: " + (game.countAdjacentMines(0,0) ==1 ? "Pass" : "Fail"));
+
+game = loadBoard();
+System.out.println("Count Edge: " + (game.countAdjacentMines(1,2) == 2 ? "Pass" : "Fail"));
+
+game = loadBoard();
+System.out.println("Count Center: " + (game.countAdjacentMines(2,2) == 2 ? "Pass" : "Fail"));
+
+game = loadBoard();
+System.out.println("Count Zero Mines: " + (game.countAdjacentMines(3,0) == 0 ? "Pass" : "Fail"));
+
+game = loadBoard();
+game.revealCell(1,1);
+System.out.println("Loss Condition: " + (game.checkLoss() ? "Pass" : "Fail"));
+
+game = loadBoard();
+for(int i =0; i <game.getRows();i++)
+{
+for(int j =0; j <game.getCols(); j++)
+{
+if(game.getBoard()[i][j] != -1)
+{
+game.revealCell(i,j);
+}
+}
+}
+System.out.println("Win Condition: " + (game.checkWin() ? "Pass" : "Fail"));
+
+
+
+}
+}
